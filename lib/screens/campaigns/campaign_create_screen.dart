@@ -53,15 +53,15 @@ class _CampaignCreateScreenState extends State<CampaignCreateScreen> {
       if (sendNow) await CampaignService.sendCampaign(campaign.id);
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
+      final label = sendNow ? 'Campanha enviada! 🚀' : 'Campanha salva como rascunho';
       context.go('/campaigns');
-      messenger.showSnackBar(SnackBar(
-        content: Text(sendNow ? 'Campanha enviada! 🚀' : 'Campanha salva como rascunho'),
-        backgroundColor: Colors.green));
+      Future.microtask(() => messenger.showSnackBar(
+        SnackBar(content: Text(label), backgroundColor: Colors.green)));
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (!mounted) return;
+      setState(() => _sending = false);
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Erro: $e'), backgroundColor: Colors.red));
-    } finally {
-      if (mounted) setState(() => _sending = false);
     }
   }
 

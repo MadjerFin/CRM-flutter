@@ -27,23 +27,25 @@ class _CampaignListScreenState extends State<CampaignListScreen> {
   }
 
   Future<void> _send(CampaignModel c) async {
-    final confirm = await showDialog<bool>(context: context, builder: (_) =>
+    final confirm = await showDialog<bool>(context: context, builder: (dialogCtx) =>
       AlertDialog(
         title: const Text('Enviar campanha'),
         content: Text('Enviar "${c.title}" para o segmento "${c.segmentName}" agora?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
-          ElevatedButton(onPressed: () => Navigator.pop(context, true), child: const Text('Enviar')),
+          TextButton(onPressed: () => Navigator.of(dialogCtx).pop(false), child: const Text('Cancelar')),
+          ElevatedButton(onPressed: () => Navigator.of(dialogCtx).pop(true), child: const Text('Enviar')),
         ],
       ));
     if (confirm != true) return;
     try {
       await CampaignService.sendCampaign(c.id);
-      _load();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Campanha enviada com sucesso! 🚀'), backgroundColor: Colors.green));
+      _load();
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Erro: $e'), backgroundColor: Colors.red));
     }
   }
