@@ -12,11 +12,12 @@ class CampaignCreateScreen extends StatefulWidget {
 }
 
 class _CampaignCreateScreenState extends State<CampaignCreateScreen> {
-  final _formKey = GlobalKey<FormState>();
-  final _titleCtrl = TextEditingController();
-  final _bodyCtrl  = TextEditingController();
+  final _formKey     = GlobalKey<FormState>();
+  final _titleCtrl   = TextEditingController();
+  final _bodyCtrl    = TextEditingController();
+  final _deeplinkCtrl = TextEditingController();
   String _type = 'PROMO';
-  int? _segmentId;
+  String? _segmentId;
   List<SegmentModel> _segments = [];
   bool _loading = false;
   bool _sending = false;
@@ -49,6 +50,7 @@ class _CampaignCreateScreenState extends State<CampaignCreateScreen> {
         body: _bodyCtrl.text.trim(),
         type: _type,
         segmentId: _segmentId!,
+        deeplink: _deeplinkCtrl.text.trim().isNotEmpty ? _deeplinkCtrl.text.trim() : null,
       );
       if (sendNow) await CampaignService.sendCampaign(campaign.id);
       if (!mounted) return;
@@ -105,7 +107,7 @@ class _CampaignCreateScreenState extends State<CampaignCreateScreen> {
 
               _loading
                 ? const Center(child: CircularProgressIndicator())
-                : DropdownButtonFormField<int>(
+                : DropdownButtonFormField<String>(
                     value: _segmentId,
                     decoration: const InputDecoration(
                       labelText: 'Segmento de destino',
@@ -115,6 +117,15 @@ class _CampaignCreateScreenState extends State<CampaignCreateScreen> {
                       DropdownMenuItem(value: s.id, child: Text(s.name))).toList(),
                     onChanged: (v) => setState(() => _segmentId = v),
                   ),
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _deeplinkCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Deeplink (opcional)',
+                  hintText: 'wtc://perfil, wtc://eventos...',
+                  prefixIcon: Icon(Icons.link),
+                ),
+              ),
               const SizedBox(height: 32),
 
               Row(children: [
