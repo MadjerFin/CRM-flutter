@@ -1,5 +1,5 @@
 class CampaignModel {
-  final int id;
+  final String id;
   final String title;
   final String body;
   final String type;
@@ -14,9 +14,14 @@ class CampaignModel {
     this.deeplink, this.sentAt, required this.createdAt});
 
   factory CampaignModel.fromJson(Map<String, dynamic> j) => CampaignModel(
-    id: (j['id'] as num).toInt(),
-    title: j['title'], body: j['body'], type: j['type'],
-    segmentName: j['segmentName'], status: j['status'], deeplink: j['deeplink'],
+    id: j['id'].toString(),
+    title: j['title'] ?? '',
+    body: j['body'] ?? '',
+    type: j['type'] ?? 'PROMO',
+    segmentName: j['segmentName'] ?? '',
+    status: j['status'] ?? 'DRAFT',
+    deeplink: j['deeplink'],
     sentAt: j['sentAt'] != null ? DateTime.parse(j['sentAt']) : null,
-    createdAt: DateTime.parse(j['createdAt']));
+    createdAt: DateTime.parse(j['createdAt']),
+  );
 }

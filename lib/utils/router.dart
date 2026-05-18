@@ -28,11 +28,11 @@ final router = GoRouter(
       routes: [
         GoRoute(path: '/chat', builder: (_, __) => const ChatListScreen()),
         GoRoute(path: '/chat/:userId', builder: (_, s) =>
-            ChatScreen(userId: int.parse(s.pathParameters['userId']!))),
+            ChatScreen(userId: s.pathParameters['userId']!)),
         GoRoute(path: '/crm', builder: (_, __) => const ClientListScreen()),
         GoRoute(path: '/crm/new', builder: (_, __) => const ClientCreateScreen()),
         GoRoute(path: '/crm/:id', builder: (_, s) =>
-            ClientDetailScreen(clientId: int.parse(s.pathParameters['id']!))),
+            ClientDetailScreen(clientId: s.pathParameters['id']!)),
         GoRoute(path: '/campaigns', builder: (_, __) => const CampaignListScreen()),
         GoRoute(path: '/campaigns/new', builder: (_, __) => const CampaignCreateScreen()),
         GoRoute(path: '/segments', builder: (_, __) => const SegmentListScreen()),

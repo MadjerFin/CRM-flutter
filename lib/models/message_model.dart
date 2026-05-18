@@ -1,9 +1,9 @@
 class MessageModel {
-  final int id;
-  final int senderId;
+  final String id;
+  final String senderId;
   final String senderName;
-  final int? receiverId;
-  final int? segmentId;
+  final String? receiverId;
+  final String? segmentId;
   final String content;
   final String type;
   final String status;
@@ -15,11 +15,15 @@ class MessageModel {
     required this.status, this.deeplink, required this.sentAt});
 
   factory MessageModel.fromJson(Map<String, dynamic> j) => MessageModel(
-    id: (j['id'] as num).toInt(),
-    senderId: (j['senderId'] as num).toInt(),
-    senderName: j['senderName'],
-    receiverId: j['receiverId'] != null ? (j['receiverId'] as num).toInt() : null,
-    segmentId: j['segmentId'] != null ? (j['segmentId'] as num).toInt() : null,
-    content: j['content'], type: j['type'], status: j['status'],
-    deeplink: j['deeplink'], sentAt: DateTime.parse(j['sentAt']));
+    id: j['id'].toString(),
+    senderId: j['senderId'].toString(),
+    senderName: j['senderName'] ?? '',
+    receiverId: j['receiverId']?.toString(),
+    segmentId: j['segmentId']?.toString(),
+    content: j['content'] ?? '',
+    type: j['type'] ?? 'TEXT',
+    status: j['status'] ?? 'SENT',
+    deeplink: j['deeplink'],
+    sentAt: DateTime.parse(j['sentAt']),
+  );
 }

@@ -7,7 +7,7 @@ import '../../utils/app_theme.dart';
 import 'package:intl/intl.dart';
 
 class ChatScreen extends StatefulWidget {
-  final int userId;
+  final String userId;
   const ChatScreen({super.key, required this.userId});
   @override State<ChatScreen> createState() => _ChatScreenState();
 }

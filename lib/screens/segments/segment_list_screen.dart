@@ -44,7 +44,7 @@ class _SegmentListScreenState extends State<SegmentListScreen> {
     }
   }
 
-  Future<void> _delete(int id, String name) async {
+  Future<void> _delete(String id, String name) async {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (dialogCtx) => AlertDialog(
@@ -120,7 +120,7 @@ class _SegmentListScreenState extends State<SegmentListScreen> {
                   itemCount: _segments.length,
                   itemBuilder: (_, i) {
                     final s = _segments[i];
-                    final id = (s['id'] as num).toInt();
+                    final id = s['id'].toString();
                     return Card(
                       margin: const EdgeInsets.only(bottom: 10),
                       child: ListTile(

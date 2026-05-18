@@ -1,9 +1,9 @@
 class ClientModel {
-  final int id;
-  final int userId;
+  final String id;
+  final String userId;
   final String name;
   final String email;
-  final int? segmentId;
+  final String? segmentId;
   final String? segmentName;
   final String? tags;
   final double? score;
@@ -26,15 +26,22 @@ class ClientModel {
   });
 
   factory ClientModel.fromJson(Map<String, dynamic> j) => ClientModel(
-    id: (j['id'] as num).toInt(),
-    userId: (j['userId'] as num).toInt(),
-    name: j['name'], email: j['email'],
-    segmentId: j['segmentId'] != null ? (j['segmentId'] as num).toInt() : null,
-    segmentName: j['segmentName'], tags: j['tags'],
+    id: j['id'].toString(),
+    userId: j['userId'].toString(),
+    name: j['name'] ?? '',
+    email: j['email'] ?? '',
+    segmentId: j['segmentId']?.toString(),
+    segmentName: j['segmentName'],
+    tags: j['tags'],
     score: j['score'] != null ? (j['score'] as num).toDouble() : null,
-    status: j['status'], phone: j['phone'], company: j['company'],
+    status: j['status'] ?? 'ACTIVE',
+    phone: j['phone'],
+    company: j['company'],
     employeeCount: j['employeeCount'] != null ? (j['employeeCount'] as num).toInt() : null,
-    sector: j['sector'], companyLevel: j['companyLevel'],
-    website: j['website'], city: j['city'], state: j['state'],
+    sector: j['sector'],
+    companyLevel: j['companyLevel'],
+    website: j['website'],
+    city: j['city'],
+    state: j['state'],
   );
 }

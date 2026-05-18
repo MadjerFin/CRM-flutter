@@ -4,7 +4,7 @@ import '../../utils/app_theme.dart';
 import '../../widgets/status_badge.dart';
 
 class ClientDetailScreen extends StatefulWidget {
-  final int clientId;
+  final String clientId;
   const ClientDetailScreen({super.key, required this.clientId});
   @override State<ClientDetailScreen> createState() => _ClientDetailScreenState();
 }

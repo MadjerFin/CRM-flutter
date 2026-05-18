@@ -13,7 +13,7 @@ class AuthService {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('token', user.token);
     await prefs.setString('role', user.role);
-    await prefs.setInt('userId', user.userId);
+    await prefs.setString('userId', user.userId);
     await prefs.setString('name', user.name);
     try { await FirebaseService.registerTokenOnBackend(); } catch (_) {}
     return user;
@@ -32,7 +32,7 @@ class AuthService {
     currentUser = UserModel(
       token: token,
       role: prefs.getString('role') ?? 'CLIENT',
-      userId: prefs.getInt('userId') ?? 0,
+      userId: prefs.getString('userId') ?? '',
       name: prefs.getString('name') ?? '',
     );
     return currentUser;

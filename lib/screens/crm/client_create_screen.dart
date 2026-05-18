@@ -27,7 +27,7 @@ class _ClientCreateScreenState extends State<ClientCreateScreen> {
   final _tagsCtrl    = TextEditingController();
   final _empCtrl     = TextEditingController();
 
-  int? _segmentId;
+  String? _segmentId;
   String _sector = 'OUTROS';
   String _level  = 'PEQUENA';
   double _score  = 50;
@@ -58,7 +58,7 @@ class _ClientCreateScreenState extends State<ClientCreateScreen> {
         'password': _passCtrl.text,
         'role': 'CLIENT',
       }, auth: false);
-      final userId = (regRes['data']['userId'] as num).toInt();
+      final userId = regRes['data']['userId'].toString();
 
       await ApiService.post('/crm/clients', {
         'userId': userId,
@@ -142,11 +142,11 @@ class _ClientCreateScreenState extends State<ClientCreateScreen> {
               ),
               const SizedBox(height: 12),
               if (_segments.isNotEmpty)
-                DropdownButtonFormField<int>(
+                DropdownButtonFormField<String>(
                   value: _segmentId,
                   decoration: const InputDecoration(labelText: 'Segmento', prefixIcon: Icon(Icons.group_outlined)),
                   items: _segments.map((s) => DropdownMenuItem(
-                    value: (s['id'] as num).toInt(), child: Text(s['name']))).toList(),
+                    value: s['id'].toString(), child: Text(s['name']))).toList(),
                   onChanged: (v) => setState(() => _segmentId = v),
                 ),
               const SizedBox(height: 12),
